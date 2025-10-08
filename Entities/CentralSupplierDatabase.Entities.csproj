@@ -1,0 +1,586 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{8BBC2E49-9C0C-46E7-86D2-09CEA65C978A}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>CentralSupplierDatabase.Entities</RootNamespace>
+    <AssemblyName>CentralSupplierDatabase.Entities</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release Test|AnyCPU'">
+    <OutputPath>bin\Release Test\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release -Test|AnyCPU'">
+    <OutputPath>bin\Release -Test\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug-Dev|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Debug-Dev\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release-Prod|AnyCPU'">
+    <OutputPath>bin\Release-Prod\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release-UAT|AnyCPU'">
+    <OutputPath>bin\Release-UAT\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release-UAT-Consumer|AnyCPU'">
+    <OutputPath>bin\Release-UAT-Consumer\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release-Prod-Consumer|AnyCPU'">
+    <OutputPath>bin\Release-Prod-Consumer\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release-Test|AnyCPU'">
+    <OutputPath>bin\Release-Test\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.0.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.Firebird, Version=4.5.2.0, Culture=neutral, PublicKeyToken=42d22d092898e5f8, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.Firebird.4.5.2.0\lib\net45\EntityFramework.Firebird.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.0.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="FirebirdSql.Data.FirebirdClient, Version=4.5.0.0, Culture=neutral, PublicKeyToken=3750abcc3150b00c, processorArchitecture=MSIL">
+      <HintPath>..\packages\FirebirdSql.Data.FirebirdClient.4.5.0.0\lib\net45\FirebirdSql.Data.FirebirdClient.dll</HintPath>
+    </Reference>
+    <Reference Include="ImageResizer, Version=3.3.3.123, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\KooBoo.Framework.1.8.0\lib\ImageResizer.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="itextsharp, Version=5.3.5.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\KooBoo.Framework.1.8.0\lib\itextsharp.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="KooBoo.Framework, Version=1.8.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\KooBoo.Framework.1.8.0\lib\KooBoo.Framework.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Common, Version=6.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Data">
+      <HintPath>..\packages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45\Microsoft.Practices.EnterpriseLibrary.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.TransientFaultHandling">
+      <HintPath>..\packages\EnterpriseLibrary.TransientFaultHandling.6.0.1304.0\lib\portable-net45+win+wp8\Microsoft.Practices.EnterpriseLibrary.TransientFaultHandling.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.TransientFaultHandling.Data">
+      <HintPath>..\packages\EnterpriseLibrary.TransientFaultHandling.Data.6.0.1304.1\lib\NET45\Microsoft.Practices.EnterpriseLibrary.TransientFaultHandling.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.6.0.8\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.2\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=4.0.0.1, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.3\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.2\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.2\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.2\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.2\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Classes\Accreditation\LinkMasterSupplierAccreditation.cs" />
+    <Compile Include="Classes\Accreditation\LinkMasterSupplierAccreditationClass.cs" />
+    <Compile Include="Classes\Accreditation\LinkRequestSupplierAccreditationClass.cs" />
+    <Compile Include="Classes\Accreditation\LinkMasterSupplierAccreditationGrade.cs" />
+    <Compile Include="Classes\Accreditation\LinkRequestSupplierAccreditationGrade.cs" />
+    <Compile Include="Classes\Accreditation\LinkRequestAccreditation.cs" />
+    <Compile Include="Classes\Accreditation\LinkRequestSupplierAccreditation.cs" />
+    <Compile Include="Classes\Accreditation\MasterAccreditation.cs" />
+    <Compile Include="Classes\BankingSupport.cs" />
+    <Compile Include="Classes\BulkFile.cs" />
+    <Compile Include="Classes\BulkFileJob.cs" />
+    <Compile Include="Classes\BulkFileSupplier.cs" />
+    <Compile Include="Classes\BulkFile\SubsetAccreditation.cs" />
+    <Compile Include="Classes\BulkFile\SubsetBankAccount.cs" />
+    <Compile Include="Classes\BulkFile\SubsetAddress.cs" />
+    <Compile Include="Classes\BulkFile\SubsetAssociation.cs" />
+    <Compile Include="Classes\BulkFile\SubsetBBBEE.cs" />
+    <Compile Include="Classes\BulkFile\BulkFileFullSupplierRecordXML.cs" />
+    <Compile Include="Classes\BulkFile\SubsetTax.cs" />
+    <Compile Include="Classes\BulkFile\SubsetSI.cs" />
+    <Compile Include="Classes\BulkFile\SubsetContact.cs" />
+    <Compile Include="Classes\GovernmentEmployeeVerification.cs" />
+    <Compile Include="Classes\LinkMasterBankAccountContacts.cs" />
+    <Compile Include="Classes\LinkMasterOwnershipDemographics.cs" />
+    <Compile Include="Classes\LinkMasterSupplierOwnershipNonNatural.cs" />
+    <Compile Include="Classes\LinkOrganOfStateUser.cs" />
+    <Compile Include="Classes\LinkRequestBankAccountContacts.cs" />
+    <Compile Include="Classes\LinkRequestOwnershipDemographics.cs" />
+    <Compile Include="Classes\LinkRequestOwnershipNonNatural.cs" />
+    <Compile Include="Classes\LinkRequestSupplierOwnershipNonNatural.cs" />
+    <Compile Include="Classes\MasterBBBEEFileEntity.cs" />
+    <Compile Include="Classes\MasterOwnershipFileEntity.cs" />
+    <Compile Include="Classes\MasterAddressPOAFileEntity.cs" />
+    <Compile Include="Classes\MasterCIDBGradingInformation.cs" />
+    <Compile Include="Classes\MasterOwnershipNonNatural.cs" />
+    <Compile Include="Classes\MasterTGCSA.cs" />
+    <Compile Include="Classes\Mobile\CompliantvsNonCompliantTax.cs" />
+    <Compile Include="Classes\Mobile\BBBEEbyBlackOwned.cs" />
+    <Compile Include="Classes\Mobile\BBBEEbyBlackWomenOwned.cs" />
+    <Compile Include="Classes\Mobile\BBBEEbyStatusLevel.cs" />
+    <Compile Include="Classes\Mobile\GetDemographics.cs" />
+    <Compile Include="Classes\Mobile\GetLeastTopTencommodities.cs" />
+    <Compile Include="Classes\Mobile\GetOrdersByGovernmentType.cs" />
+    <Compile Include="Classes\Mobile\SupplierMiniProfile.cs" />
+    <Compile Include="Classes\Mobile\SupplierByType.cs" />
+    <Compile Include="Classes\Mobile\SupplierByProvince.cs" />
+    <Compile Include="Classes\Mobile\TopTenCommodities.cs" />
+    <Compile Include="Classes\Mobile\TotalNumberOfUsers.cs" />
+    <Compile Include="Classes\MyInbox\UserInbox.cs" />
+    <Compile Include="Classes\RequestBBBEEFileEntity.cs" />
+    <Compile Include="Classes\RequestOwnershipFileEntity.cs" />
+    <Compile Include="Classes\RequestAddressPOAFileEntity.cs" />
+    <Compile Include="Classes\RequestOrder.cs" />
+    <Compile Include="Classes\RequestOwnershipNonNatural.cs" />
+    <Compile Include="Classes\RequestTGCSA.cs" />
+    <Compile Include="Classes\SafetyNetLogBatchV2BankAccounts.cs" />
+    <Compile Include="Classes\SafetyNetLogBatchV2Suppliers.cs" />
+    <Compile Include="Classes\SupplierFlag\RequestSupplierFlagDetail.cs" />
+    <Compile Include="Classes\SupplierFlag\MasterSupplierFlagDetail.cs" />
+    <Compile Include="Classes\SupplierSearchViewContactDetailsLog.cs" />
+    <Compile Include="Classes\UserSupplierLimit.cs" />
+    <Compile Include="Classes\SystemInterfaceTrackingCIPC.cs" />
+    <Compile Include="Classes\Mobile\MobileGeneral.cs" />
+    <Compile Include="Classes\OrganOfStateContactDetails.cs" />
+    <Compile Include="Classes\IndustryClassification\SupplierRequestIndustryClassification.cs" />
+    <Compile Include="Classes\SupportUserRoleUserDetails.cs" />
+    <Compile Include="Classes\SupplierFlag\MasterGovEmployeeDepartment.cs" />
+    <Compile Include="Classes\SupplierFlag\RequestGovEmployeeDepartment.cs" />
+    <Compile Include="Classes\SupplierFlag\LinkMasterSupplierSupplierFlag.cs" />
+    <Compile Include="Classes\SupplierFlag\LinkRequestSupplierFlag.cs" />
+    <Compile Include="Classes\SupplierFlag\LinkRequestSupplierSupplierFlag.cs" />
+    <Compile Include="Classes\SupplierFlag\MasterSupplierFlag.cs" />
+    <Compile Include="Classes\SupportUserRoleDetails.cs" />
+    <Compile Include="COP\COPInputFile.cs" />
+    <Compile Include="COP\COPInputFileRows.cs" />
+    <Compile Include="COP\COPOutputFile.cs" />
+    <Compile Include="COP\COPReport.cs" />
+    <Compile Include="FileUpload\GovernmentEmployee.cs" />
+    <Compile Include="FileUpload\GovernmentEmployeeFileError.cs" />
+    <Compile Include="FileUpload\GovernmentEmployeeFiles.cs" />
+    <Compile Include="FileUpload\GovernmentEmployeeFileStatus.cs" />
+    <Compile Include="FileUpload\GovernmentEmployer.cs" />
+    <Compile Include="FileUpload\MDGovernmentEmployeeError.cs" />
+    <Compile Include="FileUpload\MDGovernmentEmployeeErrorType.cs" />
+    <Compile Include="FileUpload\MDOrderStatus.cs" />
+    <Compile Include="FileUpload\MDRelationship.cs" />
+    <Compile Include="FileUpload\MDGovernmentEmployeeFileStatus.cs" />
+    <Compile Include="FileUpload\MDSupplierOrdersError.cs" />
+    <Compile Include="FileUpload\MDSupplierOrdersErrorType.cs" />
+    <Compile Include="FileUpload\MDSupplierOrdersFileStatus.cs" />
+    <Compile Include="FileUpload\SupplierOrders.cs" />
+    <Compile Include="FileUpload\SupplierOrdersFileError.cs" />
+    <Compile Include="FileUpload\SupplierOrdersFiles.cs" />
+    <Compile Include="FileUpload\SupplierOrdersFileStatus.cs" />
+    <Compile Include="MasterData\MDAccreditationClass.cs" />
+    <Compile Include="MasterData\MDAccreditationGrade.cs" />
+    <Compile Include="MasterData\MDSupportingDocumentType.cs" />
+    <Compile Include="MasterData\MDPoAWithdrawalReasons.cs" />
+    <Compile Include="MasterData\MDRFQEvaluationSupportDocumentType.cs" />
+    <Compile Include="MasterData\MDRFQDocumentType.cs" />
+    <Compile Include="MasterData\MDAgedPoANotVerified.cs" />
+    <Compile Include="MasterData\MDBanks.cs" />
+    <Compile Include="MasterData\MDApplications.cs" />
+    <Compile Include="MasterData\MDAddressDocumentType.cs" />
+    <Compile Include="MasterData\MDMyRFQNoResponseReason.cs" />
+    <Compile Include="MasterData\MDMyRFQStatus.cs" />
+    <Compile Include="MasterData\MDOTPType.cs" />
+    <Compile Include="MasterData\MDPoAVerificationStatuses.cs" />
+    <Compile Include="MasterData\MDPreLoadedBankAccounts.cs" />
+    <Compile Include="MasterData\MDRFQCommunication.cs" />
+    <Compile Include="MasterData\MDRFQRejectionReason.cs" />
+    <Compile Include="MasterData\MDRFQCancellationReasons.cs" />
+    <Compile Include="MasterData\MDRFQStatus.cs" />
+    <Compile Include="MasterData\MDSANASBBBEEVerificationAgencies.cs" />
+    <Compile Include="MasterData\MDSupplierFlagDetail.cs" />
+    <Compile Include="MasterData\MDSupplierRestriction.cs" />
+    <Compile Include="MasterData\MDSupplierRFQStatus.cs" />
+    <Compile Include="MasterData\MDTotalAnnualTurnover.cs" />
+    <Compile Include="MasterData\MDBBBEEIRBARegisteredAuditors.cs" />
+    <Compile Include="MasterData\MDBBBEESANASVerificationAgencies.cs" />
+    <Compile Include="MasterData\MDCellNetworkNumberPrefix.cs" />
+    <Compile Include="MasterData\MDCellNetworks.cs" />
+    <Compile Include="MasterData\MDCommunicationType.cs" />
+    <Compile Include="MasterData\MDDemographics.cs" />
+    <Compile Include="MasterData\MDEthnicGroup.cs" />
+    <Compile Include="MasterData\MDGender.cs" />
+    <Compile Include="MasterData\MDGovernmentEmployeeSystemSource.cs" />
+    <Compile Include="MasterData\MDInterfaceTrackingStatus.cs" />
+    <Compile Include="MasterData\MDOoSEmailMismatchReason.cs" />
+    <Compile Include="MasterData\MDOrganOfState.cs" />
+    <Compile Include="MasterData\MDSupplierFlag.cs" />
+    <Compile Include="Classes\SupplierFlag\RequestSupplierFlag.cs" />
+    <Compile Include="MasterData\MDAccreditationBody.cs" />
+    <Compile Include="MasterData\MDAccreditationStatus.cs" />
+    <Compile Include="Classes\Accreditation\RequestAccreditation.cs" />
+    <Compile Include="Classes\ContactDetails.cs" />
+    <Compile Include="Classes\FeedbackDetail.cs" />
+    <Compile Include="Classes\LinkRequestAssociation.cs" />
+    <Compile Include="Classes\LinkRequestSupplierUser.cs" />
+    <Compile Include="Classes\MasterAddress\LinkMasterSupplierAddress.cs" />
+    <Compile Include="Classes\MasterAddress\MasterAddress.cs" />
+    <Compile Include="Classes\Notifications\LinkMasterSupplierNotification.cs" />
+    <Compile Include="Classes\Notifications\LinkRequestNotification.cs" />
+    <Compile Include="Classes\Notifications\LinkRequestSupplierNotification.cs" />
+    <Compile Include="Classes\Notifications\MasterNotification.cs" />
+    <Compile Include="Classes\SupportEntity.cs" />
+    <Compile Include="MasterData\MDNotificationCategory.cs" />
+    <Compile Include="MasterData\MDNotificationType.cs" />
+    <Compile Include="Classes\Notifications\RequestNotification.cs" />
+    <Compile Include="Classes\RemoteServiceRequest.cs" />
+    <Compile Include="Classes\RequestSupplierDetail.cs" />
+    <Compile Include="Classes\SafetyNetLogBatch.cs" />
+    <Compile Include="Classes\SafetyNetLogBatchRecords.cs" />
+    <Compile Include="Classes\SupplierAssociation.cs" />
+    <Compile Include="Classes\SystemGeneralNotifications.cs" />
+    <Compile Include="Classes\SystemStatisticsLogging.cs" />
+    <Compile Include="MasterData\MDBankVerificationResponse.cs" />
+    <Compile Include="MasterData\MDBankVerificationStatus.cs" />
+    <Compile Include="MasterData\MDProvincialContacts.cs" />
+    <Compile Include="MasterData\MDSupplierState.cs" />
+    <Compile Include="MasterData\MDTermsAndConditions.cs" />
+    <Compile Include="EntityBaseLog.cs" />
+    <Compile Include="Classes\LinkMasterContactUser.cs" />
+    <Compile Include="Classes\LinkMasterSupplierBankAccount.cs" />
+    <Compile Include="Classes\LinkMasterSupplierContact.cs" />
+    <Compile Include="Classes\LinkMasterSupplierIdentification.cs" />
+    <Compile Include="Classes\LinkMasterSupplierDirectors.cs" />
+    <Compile Include="Classes\LinkMasterSupplierTax.cs" />
+    <Compile Include="Classes\LinkRequestAddress.cs" />
+    <Compile Include="Classes\LinkRequestBankAccount.cs" />
+    <Compile Include="Classes\LinkRequestContact.cs" />
+    <Compile Include="Classes\LinkRequestContactUser.cs" />
+    <Compile Include="Classes\LinkRequestDirector.cs" />
+    <Compile Include="Classes\LinkSystemVerification.cs" />
+    <Compile Include="Classes\LinkRequestSupplier.cs" />
+    <Compile Include="Classes\LinkRequestSupplierAddress.cs" />
+    <Compile Include="Classes\LinkRequestSupplierBankAccount.cs" />
+    <Compile Include="Classes\LinkRequestSupplierContact.cs" />
+    <Compile Include="Classes\LinkRequestSupplierIdentification.cs" />
+    <Compile Include="Classes\LinkRequestSupplierDirector.cs" />
+    <Compile Include="Classes\LinkRequestSupplierTax.cs" />
+    <Compile Include="Classes\LinkRequestTax.cs" />
+    <Compile Include="Classes\LinkSubsetAction.cs" />
+    <Compile Include="Logging\Log.cs" />
+    <Compile Include="Classes\LinkMasterSupplierUser.cs" />
+    <Compile Include="Classes\MasterBankAccount.cs" />
+    <Compile Include="Classes\MasterDirector.cs" />
+    <Compile Include="Classes\MasterSupplierDetail.cs" />
+    <Compile Include="Classes\MasterSupplierIdentification.cs" />
+    <Compile Include="Classes\MasterTax.cs" />
+    <Compile Include="MasterData\MDAddressType.cs" />
+    <Compile Include="MasterData\MDAssociationStatus.cs" />
+    <Compile Include="MasterData\MDAssociationType.cs" />
+    <Compile Include="MasterData\MDBankAccountType.cs" />
+    <Compile Include="MasterData\MDBusinessStatus.cs" />
+    <Compile Include="MasterData\MDCity.cs" />
+    <Compile Include="MasterData\MDCommodity.cs" />
+    <Compile Include="MasterData\MDCommodityFamily.cs" />
+    <Compile Include="MasterData\MDCommoditySegment.cs" />
+    <Compile Include="MasterData\MDContactType.cs" />
+    <Compile Include="MasterData\MDCountry.cs" />
+    <Compile Include="MasterData\MDDirectorStatus.cs" />
+    <Compile Include="MasterData\MDDirectorType.cs" />
+    <Compile Include="MasterData\MDGovernmentType.cs" />
+    <Compile Include="MasterData\MDIDType.cs" />
+    <Compile Include="MasterData\MDIndustryClassification.cs" />
+    <Compile Include="MasterData\MDDistrict.cs" />
+    <Compile Include="MasterData\MDMunicipality.cs" />
+    <Compile Include="MasterData\MDPreferredCommunicationMethod.cs" />
+    <Compile Include="MasterData\MDProvince.cs" />
+    <Compile Include="MasterData\MDRequestAction.cs" />
+    <Compile Include="MasterData\MDRequestState.cs" />
+    <Compile Include="MasterData\MDRequirementsIndicator.cs" />
+    <Compile Include="MasterData\MDRestrictedSuppliers.cs" />
+    <Compile Include="MasterData\MDStateOwnedPFMA.cs" />
+    <Compile Include="MasterData\MDSuburb.cs" />
+    <Compile Include="MasterData\MDSupplierClassification.cs" />
+    <Compile Include="MasterData\MDSupplierInactiveReason.cs" />
+    <Compile Include="MasterData\MDSupplierSubClassification.cs" />
+    <Compile Include="MasterData\MDTaxClearanceExemptionReason.cs" />
+    <Compile Include="Classes\Request.cs" />
+    <Compile Include="Classes\RequestAddress.cs" />
+    <Compile Include="Classes\RequestBankAccount.cs" />
+    <Compile Include="Classes\SupplierContact.cs" />
+    <Compile Include="Classes\RequestDetail.cs" />
+    <Compile Include="Classes\RequestDirector.cs" />
+    <Compile Include="Classes\RequestSubset.cs" />
+    <Compile Include="Classes\RequestSupplierIdentification.cs" />
+    <Compile Include="Classes\RequestTax.cs" />
+    <Compile Include="Classes\SystemVerification.cs" />
+    <Compile Include="Classes\SystemConfiguration.cs" />
+    <Compile Include="MasterData\MDTaxComplianceStatus.cs" />
+    <Compile Include="MasterData\MDWard.cs" />
+    <Compile Include="Classes\IndustryClassification\SupplierMasterIndustryClassification.cs" />
+    <Compile Include="NewsFeed\LinkSystemNewsRoles.cs" />
+    <Compile Include="NewsFeed\LinkSystemNotificationsSystemNews.cs" />
+    <Compile Include="NewsFeed\MDSystemNewsCategories.cs" />
+    <Compile Include="NewsFeed\P_MDSystemNewsCategories.cs" />
+    <Compile Include="NewsFeed\SystemNews.cs" />
+    <Compile Include="OoSUsageReport\UsageReportEmail.cs" />
+    <Compile Include="OoSUsageReport\UsageReportSupplier.cs" />
+    <Compile Include="PoAValidation\PoAValidation.cs" />
+    <Compile Include="PoAValidation\PoAValidity.cs" />
+    <Compile Include="RequestCIDBGradingInformation.cs" />
+    <Compile Include="RFQCommunicationQuestion\RFQCommunicationQuestionEntity.cs" />
+    <Compile Include="RFQ\IndirectPossibleCollusion.cs" />
+    <Compile Include="RFQ\LinkRFQInvitationRecipient.cs" />
+    <Compile Include="RFQ\LinkRFQItemDetail.cs" />
+    <Compile Include="RFQ\LinkRFQSupplierItemDetail.cs" />
+    <Compile Include="RFQ\LinkRFQWorkflowGroup.cs" />
+    <Compile Include="RFQ\LinkSupplierRFQ.cs" />
+    <Compile Include="RFQ\LinkSupplierRFQEntity.cs" />
+    <Compile Include="RFQ\LinkSupplierRFQLog.cs" />
+    <Compile Include="RFQ\RFQ.cs" />
+    <Compile Include="RFQ\RFQAwardingFile.cs" />
+    <Compile Include="RFQ\RFQComment.cs" />
+    <Compile Include="RFQ\RFQCommunicationAnswer.cs" />
+    <Compile Include="RFQ\RFQEntity.cs" />
+    <Compile Include="RFQ\RFQEvaluation.cs" />
+    <Compile Include="RFQ\RFQEvaluationFileDownloadLog.cs" />
+    <Compile Include="RFQ\FEC\RFQFECriteria.cs" />
+    <Compile Include="RFQ\FEC\RFQFECriteriaScore.cs" />
+    <Compile Include="RFQ\FEC\RFQFECriteriaSupportingEvidence.cs" />
+    <Compile Include="RFQ\FEC\RFQFECriteriaSupportingEvidenceResponse.cs" />
+    <Compile Include="RFQ\FEC\RFQFECriteriaSupportingEvidenceResponseFile.cs" />
+    <Compile Include="RFQ\RFQFile.cs" />
+    <Compile Include="RFQ\RFQFileDownloadLog.cs" />
+    <Compile Include="RFQ\RFQFileEntity.cs" />
+    <Compile Include="RFQ\RFQGoals.cs" />
+    <Compile Include="RFQ\RFQInvitationResend.cs" />
+    <Compile Include="RFQ\RFQItemDetail.cs" />
+    <Compile Include="RFQ\RFQLog.cs" />
+    <Compile Include="RFQ\RFQManageSupplierInvitationList.cs" />
+    <Compile Include="RFQ\RFQOOSCommunication.cs" />
+    <Compile Include="RFQ\RFQPoints.cs" />
+    <Compile Include="RFQ\RFQQuotationFile.cs" />
+    <Compile Include="RFQ\RFQSupplierCriteriaAttachmentsAnswers.cs" />
+    <Compile Include="RFQ\SupplierSearchRFQQueryParameters.cs" />
+    <Compile Include="Security\LinkRoleViewActions.cs" />
+    <Compile Include="Security\LinkUserQuestionPool.cs" />
+    <Compile Include="Security\LinkUserRole.cs" />
+    <Compile Include="Security\LinkViewActions.cs" />
+    <Compile Include="Security\LinkViewServiceActions.cs" />
+    <Compile Include="Security\PasswordHistory.cs" />
+    <Compile Include="Security\ServiceActions.cs" />
+    <Compile Include="Security\ServiceControllerActions.cs" />
+    <Compile Include="Security\ServiceControllers.cs" />
+    <Compile Include="Security\SystemActions.cs" />
+    <Compile Include="Security\SystemViews.cs" />
+    <Compile Include="Security\TransactionTokens.cs" />
+    <Compile Include="Security\TransactionTokenType.cs" />
+    <Compile Include="Security\User.cs" />
+    <Compile Include="Security\UserLogin.cs" />
+    <Compile Include="Security\UserOTP.cs" />
+    <Compile Include="Security\UserQuestionPool.cs" />
+    <Compile Include="Security\UserRole.cs" />
+    <Compile Include="EntityBase.cs" />
+    <Compile Include="Error.cs" />
+    <Compile Include="LogAction.cs" />
+    <Compile Include="Logging\Enumerators.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Supplier\Address\AddressDetail.cs" />
+    <Compile Include="Supplier\Address\AddressList.cs" />
+    <Compile Include="Supplier\Address\InvalidAddressForStatsSAEntity.cs" />
+    <Compile Include="Supplier\Banking\BankAccountContacts.cs" />
+    <Compile Include="Supplier\Banking\BankAccountDetails.cs" />
+    <Compile Include="Supplier\Banking\MasterBankAccountPriorityVerification.cs" />
+    <Compile Include="Supplier\BBBee\LinkMasterSupplierBBBEEDetails.cs" />
+    <Compile Include="Supplier\BBBee\LinkRequestBBBEEDetails.cs" />
+    <Compile Include="Supplier\BBBee\LinkRequestSupplierBBBEEDetails.cs" />
+    <Compile Include="Supplier\BBBee\MasterBBBEEDetails.cs" />
+    <Compile Include="Supplier\BBBee\MasterBBBEESBDDetails.cs" />
+    <Compile Include="Supplier\BBBee\MDBBBEECertificateType.cs" />
+    <Compile Include="Supplier\BBBee\MDBBBEEEnterpriseType.cs" />
+    <Compile Include="Supplier\BBBee\MDBBBEERace.cs" />
+    <Compile Include="Supplier\BBBee\MDBBBEESectorCharter.cs" />
+    <Compile Include="Supplier\BBBee\MDBBBEEStatusLevelOfContributor.cs" />
+    <Compile Include="Supplier\BBBee\MDBBBEEVerificationRegulator.cs" />
+    <Compile Include="Supplier\BBBee\BBBEEDemographicsBreakdownDetails.cs" />
+    <Compile Include="Supplier\BBBee\RequestBBBEEDetails.cs" />
+    <Compile Include="Supplier\BBBee\BBBEEGenderClassificationDetails.cs" />
+    <Compile Include="Supplier\BBBee\RequestBBBEESBDDetails.cs" />
+    <Compile Include="Supplier\Commodities\LinkMasterSupplierCommodity.cs" />
+    <Compile Include="Supplier\Commodities\LinkRequestCommodity.cs" />
+    <Compile Include="Supplier\Commodities\LinkRequestSupplierCommodity.cs" />
+    <Compile Include="Supplier\Commodities\MasterCommodity.cs" />
+    <Compile Include="Supplier\Commodities\MasterCommodityGroup.cs" />
+    <Compile Include="Supplier\Commodities\MasterCommodityGroupItem.cs" />
+    <Compile Include="Supplier\Commodities\MasterCommodityLocation.cs" />
+    <Compile Include="Supplier\Commodities\MasterCommodityProvince.cs" />
+    <Compile Include="Supplier\Commodities\CommodityEntity.cs" />
+    <Compile Include="Supplier\Commodities\CommodityGroup.cs" />
+    <Compile Include="Supplier\Commodities\CommodityGroupItem.cs" />
+    <Compile Include="Supplier\Commodities\CommodityLocation.cs" />
+    <Compile Include="Supplier\Commodities\CommodityProvince.cs" />
+    <Compile Include="Supplier\Contact\LinkMasterContactType.cs" />
+    <Compile Include="Supplier\Contact\LinkRequestContactType.cs" />
+    <Compile Include="Supplier\IndustryClassicfication\SupplierIndustryClassificationDetails.cs" />
+    <Compile Include="Supplier\MasterSupplierOldestVerification.cs" />
+    <Compile Include="Supplier\Ownership\MasterDirectorType.cs" />
+    <Compile Include="Supplier\Ownership\OwnershipDemographics.cs" />
+    <Compile Include="Supplier\Ownership\OwnershipDetial.cs" />
+    <Compile Include="Supplier\Ownership\OwnershipList.cs" />
+    <Compile Include="Supplier\Ownership\RequestDirectorType.cs" />
+    <Compile Include="Supplier\RequiredFieldsList.cs" />
+    <Compile Include="Supplier\SearchResults.cs" />
+    <Compile Include="Supplier\SupplierCommodityQuestionnares.cs" />
+    <Compile Include="Supplier\SupplierMasterBatch.cs" />
+    <Compile Include="Supplier\SupplierOrders.cs" />
+    <Compile Include="Supplier\SupplierSafetyNetBatchDataV2BankAccounts.cs" />
+    <Compile Include="Supplier\SupplierSafetyNetBatchDataV2Suppliers.cs" />
+    <Compile Include="Supplier\SupplierSafetyNetBatchData.cs" />
+    <Compile Include="Supplier\SupplierDetail.cs" />
+    <Compile Include="Supplier\SupplierDuplicateCheck.cs" />
+    <Compile Include="Supplier\SupplierList.cs" />
+    <Compile Include="Supplier\SupplierNumberGenerate.cs" />
+    <Compile Include="Supplier\SupplierSearch.cs" />
+    <Compile Include="Supplier\SupplierSearchFavouriteQueryParameters.cs" />
+    <Compile Include="Supplier\SupplierSearchFavourites.cs" />
+    <Compile Include="Supplier\SupplierSearchFavouritesInviteTracking.cs" />
+    <Compile Include="Supplier\SuppliersSubcontractorBidOffice.cs" />
+    <Compile Include="Supplier\SupplierUser.cs" />
+    <Compile Include="WorkflowGroup\WorkflowGroupEntity.cs" />
+    <Compile Include="Workflow\RequestActionWorkflowValidation.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CentralSupplierDatabase.TGCSA\CentralSupplierDatabase.TGCSA.csproj">
+      <Project>{95209C78-30A6-4C05-B9A8-CE8292D4B175}</Project>
+      <Name>CentralSupplierDatabase.TGCSA</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Framework\CentralSupplierDatabase.Framework.csproj">
+      <Project>{155d162f-dc78-424d-b5dc-f7c96a3ddbd2}</Project>
+      <Name>CentralSupplierDatabase.Framework</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Models\CentralSupplierDatabase.Models.csproj">
+      <Project>{d0a7a4cd-63e8-4c9d-b65f-144e3ba215e7}</Project>
+      <Name>CentralSupplierDatabase.Models</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
