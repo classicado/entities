@@ -1,0 +1,76 @@
+USE [CentralSupplierMaster_Prod]
+GO
+/****** Object:  Table [dbo].[SystemRequirementsBBBEE]    Script Date: 2025-10-12 12:09:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[SystemRequirementsBBBEE](
+	[SystemRequirementsBBBEEID] [int] NOT NULL,
+	[EnterpriseClassificationID] [int] NOT NULL,
+	[SpecialisedEntity] [bit] NOT NULL,
+	[SectorCharterID] [int] NOT NULL,
+	[FinancialYearEndPrior1May2015] [bit] NULL,
+	[NewCode] [bit] NOT NULL,
+	[AnnualTurnoverMin] [int] NOT NULL,
+	[AnnualTurnoverMax] [int] NOT NULL,
+	[ValueAddedEnterprise] [bit] NOT NULL,
+	[EmpoweringSupplier] [bit] NOT NULL,
+	[CIPCAffidavit] [bit] NOT NULL,
+	[CommissionerOfOathsSwornAffidavit] [bit] NOT NULL,
+	[AccountingOfficer] [bit] NOT NULL,
+	[RegisteredAuditor] [bit] NOT NULL,
+	[IRBARegisteredAuditor] [bit] NOT NULL,
+	[VerificationAgencyAccreditedBySANAS] [bit] NOT NULL,
+	[SectorCharterRevised] [bit] NOT NULL,
+	[CertificateIssueDatePriorToRevisedDate] [bit] NOT NULL,
+	[SectorCharterRepealed] [bit] NOT NULL,
+	[CertificateIssueDatePriorToRepealedDate] [bit] NOT NULL,
+	[ScoredAsQSE] [bit] NULL,
+	[ScoredAsGeneric] [bit] NULL,
+	[Ownership] [bit] NOT NULL,
+	[ManagementControl] [int] NOT NULL,
+	[EmploymentEquity] [int] NOT NULL,
+	[PreferentialProcurement] [int] NOT NULL,
+	[SocioEconomicDevelopment] [int] NOT NULL,
+	[EnterpriseDevelopment] [int] NOT NULL,
+	[SkillsDevelopment] [int] NOT NULL,
+	[EnterpriseAndSupplierDevelopment] [bit] NOT NULL,
+	[Level1] [bit] NOT NULL,
+	[Level1RecognitionType] [int] NULL,
+	[Level1Min] [int] NOT NULL,
+	[Level1Max] [int] NOT NULL,
+	[Level2] [bit] NOT NULL,
+	[Level2RecognitionType] [int] NULL,
+	[Level2Min] [int] NOT NULL,
+	[Level2Max] [int] NOT NULL,
+	[Level3] [bit] NOT NULL,
+	[Level3RecognitionType] [int] NULL,
+	[Level3Min] [int] NOT NULL,
+	[Level3Max] [int] NOT NULL,
+	[Level4] [bit] NOT NULL,
+	[Level4RecognitionType] [int] NULL,
+	[Level4Min] [int] NOT NULL,
+	[Level4Max] [int] NOT NULL,
+	[Level5] [bit] NOT NULL,
+	[Level5RecognitionType] [int] NULL,
+	[Level5Min] [int] NOT NULL,
+	[Level5Max] [int] NOT NULL,
+	[Level6] [bit] NOT NULL,
+	[Level6Min] [int] NOT NULL,
+	[Level6Max] [int] NOT NULL,
+	[Level7] [bit] NOT NULL,
+	[Level7Min] [int] NOT NULL,
+	[Level7Max] [int] NOT NULL,
+	[Level8] [bit] NOT NULL,
+	[Level8Min] [int] NOT NULL,
+	[Level8Max] [int] NOT NULL,
+	[NonCompliant] [bit] NOT NULL,
+	[NonCompliantMin] [int] NOT NULL,
+	[NonCompliantMax] [int] NOT NULL,
+ CONSTRAINT [PK_SystemRequirementsBBBEE] PRIMARY KEY CLUSTERED 
+(
+	[SystemRequirementsBBBEEID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, FILLFACTOR = 90, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO

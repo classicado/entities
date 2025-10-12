@@ -1,0 +1,385 @@
+USE [CentralSupplierMaster_Prod]
+GO
+/****** Object:  View [dbo].[vSupplierDemographicsWhite]    Script Date: 2025-10-12 12:09:40 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+
+
+
+
+
+
+
+
+
+
+--select top 20000 * from [vSupplierDemographics] order by [Organ of State Type]
+
+--select top 100 * from [vSupplierDemographics] where SupplierNumber='MAAA0000044'
+
+--select * from [vSupplierBASExpenditureRolledUpFoundPercentage]
+--order by turnover
+
+CREATE VIEW [dbo].[vSupplierDemographicsWhite]
+AS
+
+      select	
+	--be.BNKACNNO
+	--,
+	--sum(cast(be.Amount as bigint)) [Total]
+	Supplier.MasterSupplierIdentificationID
+	,Supplier.SupplierNumber
+	,Supplier.LegalName
+	,Supplier.Turnover
+	,Supplier.SupplierType
+	,Supplier.SupplierSubType
+	--,Supplier.AccountNumber
+	--,g.Name [DepartmentName]
+	,BLACK.[PPPFA Black Owned]
+	,case 
+		when DEMOGRAPHICS.[Rural OR Township] = 1 then 'Rural or Township'
+		when DEMOGRAPHICS.[Rural OR Township] = 0 then 'NON Rural or Township'
+		else 'Unspecified'
+		end [Rural OR Township]
+	,OYOUTHPERC.Youth
+	,OMILPERC.[Military Veteran]
+	,ODISABLEDPERC.[Disabled]
+	,OWOMANPERC.Women
+	,case 
+		when OOSBEE.[Bee Level] is null then 'Unspecified'
+		else OOSBEE.[Bee Level]
+		end [Bee Level]
+	,case 
+		when OOSBEE.[Certificate Type] = '' then 'Unspecified'
+		when OOSBEE.[Certificate Type] IS NULL then 'Unspecified'
+		else OOSBEE.[Certificate Type]
+		end [Certificate Type]
+	,NONNATURAL.MasterOwnershipNonNaturalID
+	,Supplier.IsListedOnStockExchange
+	,case 
+		when (Supplier.IsListedOnStockExchange = 0 or Supplier.IsListedOnStockExchange is null)
+			and NONNATURAL.MasterOwnershipNonNaturalID is null
+			and (BLACK.[PPPFA Black Owned] = 'Unspecified' or BLACK.[PPPFA Black Owned] is null) then 'NOT Completed'
+		else 'Completed'
+		end [Ownership Completed]
+	--,OOSTYPE.GovernmentTypeID
+	,case 
+		when OOSTYPE.GovernmentTypeID is null then 'NOT Organ of State'
+		else 'Organ of State'
+		end [Organ of State Type]
+	--,OOSBEE.[Certificate Type]
+	--,OOSBEE.[Bee Level] [Bee Level1]
+	--,max(BLACK.Black) Black
+	--,max(BLACK.Indian) Indian
+	--,max(BLACK.White) White 
+	--,max(BLACK.Asian) Asian
+	--,max(BLACK.Coloured) Coloured 
+	from
+	(
+		select --a.BNKACNNO
+			b.MasterSupplierIdentificationID
+			,b.SupplierNumber
+			,b.LegalName
+			,b.SupplierType
+			,b.SupplierSubType
+			,b.GovernmentType
+			,b.GovernmentTypeID
+			--,b.AccountNumber
+			,b.EditDate
+			,b.Turnover
+			,b.IsListedOnStockExchange
+			--,b.MasterBankAccountID
+			--,ROW_NUMBER() OVER ( PARTITION BY b.AccountNumber ORDER BY b.EditDate desc ) RowNum
+
+		 from
+		(
+			select msi.MasterSupplierIdentificationID
+				,msi.SupplierNumber
+				,msd.LegalName
+				--, cast(mb.AccountNumber as bigint) AccountNumber
+				,msi.EditDate
+				,msd.GovernmentTypeID
+				,msd.IsListedOnStockExchange
+				--,mb.MasterBankAccountID
+				,case 
+							when t.Code = '01' then '1 EME (0 - R10M)'
+							when t.Code = '02' then '2 QSE (R10M - R50M)'
+							when t.Code = '03' then '3 GE (More than R50M)'
+							when t.Code = '00' then '0 Not Applicable'
+							else 'Unspecified'
+							end [Turnover]
+				,c.Name [SupplierType]
+				,sc.Name [SupplierSubType]
+				,g.Name [GovernmentType]
+				from MasterSupplierIdentification msi
+			inner join MasterSupplierDetail msd on msd.MasterSupplierIdentificationID=msi.MasterSupplierIdentificationID
+			inner join MDSupplierClassification c on c.SupplierClassificationID=msd.SupplierClassificationID
+			inner join MDSupplierSubClassification sc on sc.SupplierSubClassificationID=msd.SupplierSubClassificationID
+			inner join MDGovernmentType g on g.GovernmentTypeID=msd.GovernmentTypeID
+			--inner join LinkMasterBankAccount lb on lb.MasterSupplierIdentificationID=msi.MasterSupplierIdentificationID
+			--inner join MasterBankAccount mb on mb.MasterBankAccountID=lb.MasterBankAccountID and mb.IsForeignBankAccount=0
+			left join MDBBBEETotalAnnualTurnover t on t.TotalAnnualTurnoverID=msd.TotalAnnualTurnoverID
+			where msi.IsActive=1
+		)b --on a.BNKACNNO = b.AccountNumber
+		--where a.BNKACNNO='19070'
+		--order by b.AccountNumber
+	)Supplier
+	--inner join BASExpenditureTotal be on be.BNKACNNO=Supplier.BNKACNNO
+	--inner join
+	--(
+	--	select distinct msi.MasterSupplierIdentificationID
+	--	from MasterSupplierIdentification msi
+	--	inner join MasterSupplierDetail msd on msd.MasterSupplierIdentificationID=msi.MasterSupplierIdentificationID
+	--	inner join LinkMasterSupplierCommodity lc on lc.MasterSupplierIdentificationID=msi.MasterSupplierIdentificationID
+	--	inner join MasterCommodityGroup mcg on mcg.MasterCommodityID=lc.MasterCommodityID
+	--	inner join MasterCommodityGroupItem i on i.MasterCommodityGroupID=mcg.MasterCommodityGroupID --MasterCommodityGroupItem1 i
+	--	inner join vFTSMDCommodityXML v on v.CommodityID= i.CommodityID
+	--	--cross apply
+	--	--(
+	--	--	select top 1 ma.MasterAddressID from MasterAddress ma
+	--	--	inner join LinkMasterSupplierAddress la on la.MasterAddressID=ma.MasterAddressID
+	--	--	where la.MasterSupplierID=msi.MasterSupplierIdentificationID
+	--	--		and ma.ProvinceID=4
+	--	----		select * from MDProvince
+	--	--)a
+	--	where 
+	--		msi.IsActive=1
+	--		and
+	--	v.CommoditySegmentID in
+	--	(51)
+	--)kzn on kzn.MasterSupplierIdentificationID=supplier.MasterSupplierIdentificationID
+OUTER APPLY
+	(
+		select 
+			case 
+				when (select sum (mo1.OwnershipPercentage) [a] from MasterOwnership mo1
+						inner join LinkMasterSupplierOwnership lo1 on lo1.MasterOwnershipID=mo1.MasterOwnershipID
+						where lo1.MasterSupplierID=msi.MasterSupplierIdentificationID
+						and mo1.IsOwner=1) is null then 'Unspecified'
+				when (select sum (mo1.OwnershipPercentage) [a] from MasterOwnership mo1
+						inner join LinkMasterSupplierOwnership lo1 on lo1.MasterOwnershipID=mo1.MasterOwnershipID
+						left join MDEthnicGroup mde on mde.EthnicGroupID=mo1.EthnicGroupID
+						where lo1.MasterSupplierID=msi.MasterSupplierIdentificationID
+						and mo1.IsOwner=1
+						and mde.EventCode in ('ETHNIC_WHITE'))>=0.5
+						then 'White Owned'
+				else 'NOT White Owned'
+				end [PPPFA Black Owned]
+			from MasterSupplierIdentification msi 
+		where msi.MasterSupplierIdentificationID=Supplier.MasterSupplierIdentificationID
+	)BLACK
+OUTER APPLY
+	(
+		SELECT 
+			MAX(iif(mdsu1.Rural = 1 or mdsu1.Township=1,1,0)) [Rural OR Township]
+		FROM LinkMasterSupplierOwnership LMO1
+		INNER JOIN MasterOwnership MO1 ON MO1.MasterOwnershipID=LMO1.MasterOwnershipID
+		--LEFT JOIN MDEthnicGroup MDE1 ON MDE1.EthnicGroupID=MO1.EthnicGroupID
+		--LEFT JOIN MDGender MDG1 ON MDG1.GenderID=MO1.GenderID
+		LEFT JOIN MDSuburb MDSU1 ON MDSU1.SuburbID=MO1.SuburbID
+		WHERE LMO1.MasterSupplierID=Supplier.MasterSupplierIdentificationID and mo1.IsOwner=1
+		group by lmo1.MasterSupplierID
+	)DEMOGRAPHICS
+	OUTER APPLY
+	(
+
+		select 
+			case 
+				when (select sum (mo1.OwnershipPercentage) [a] from MasterOwnership mo1
+						inner join LinkMasterSupplierOwnership lo1 on lo1.MasterOwnershipID=mo1.MasterOwnershipID
+						where lo1.MasterSupplierID=msi.MasterSupplierIdentificationID
+						and mo1.IsOwner=1) is null then 'Unspecified'
+				when (select sum (mo1.OwnershipPercentage) [a] from MasterOwnership mo1
+						inner join LinkMasterSupplierOwnership lo1 on lo1.MasterOwnershipID=mo1.MasterOwnershipID
+						inner join LinkMasterOwnershipDemographics lod1 on lod1.MasterOwnershipID=mo1.MasterOwnershipID
+						left join MDEthnicGroup mde on mde.EthnicGroupID=mo1.EthnicGroupID
+						left JOIN MDDemographics MDD ON MDD.DemographicsID=lod1.DemographicsID
+						where lo1.MasterSupplierID=msi.MasterSupplierIdentificationID
+						and mo1.IsOwner=1
+						AND MDD.EventCode IN ('DEM_YOUTH')
+						and mde.EventCode in ('ETHNIC_WHITE'))>=0.5 then 'White Youth Owned'
+				else 'NOT White Youth Owned'
+				end [Youth]
+			from MasterSupplierIdentification msi 
+		where msi.MasterSupplierIdentificationID=Supplier.MasterSupplierIdentificationID
+	)OYOUTHPERC
+	OUTER APPLY
+	(
+
+		select 
+			case 
+				when (select sum (mo1.OwnershipPercentage) [a] from MasterOwnership mo1
+						inner join LinkMasterSupplierOwnership lo1 on lo1.MasterOwnershipID=mo1.MasterOwnershipID
+						where lo1.MasterSupplierID=msi.MasterSupplierIdentificationID
+						and mo1.IsOwner=1) is null then 'Unspecified'
+				when (select sum (mo1.OwnershipPercentage) [a] from MasterOwnership mo1
+						inner join LinkMasterSupplierOwnership lo1 on lo1.MasterOwnershipID=mo1.MasterOwnershipID
+						inner join LinkMasterOwnershipDemographics lod1 on lod1.MasterOwnershipID=mo1.MasterOwnershipID
+						left join MDEthnicGroup mde on mde.EthnicGroupID=mo1.EthnicGroupID
+						left JOIN MDDemographics MDD ON MDD.DemographicsID=lod1.DemographicsID
+						where lo1.MasterSupplierID=msi.MasterSupplierIdentificationID
+						and mo1.IsOwner=1
+						AND MDD.EventCode IN ('DEM_MILITARY_VETERANS')
+						and mde.EventCode in ('ETHNIC_WHITE'))>=0.5 then 'White Military Veteran Owned'
+				else 'NOT White Military Veteran Owned'
+				end [Military Veteran]
+			from MasterSupplierIdentification msi 
+		where msi.MasterSupplierIdentificationID=Supplier.MasterSupplierIdentificationID
+	)OMILPERC
+	OUTER APPLY
+	(
+
+		select 
+			case 
+				when (select sum (mo1.OwnershipPercentage) [a] from MasterOwnership mo1
+						inner join LinkMasterSupplierOwnership lo1 on lo1.MasterOwnershipID=mo1.MasterOwnershipID
+						where lo1.MasterSupplierID=msi.MasterSupplierIdentificationID
+						and mo1.IsOwner=1) is null then 'Unspecified'
+				when (select sum (mo1.OwnershipPercentage) [a] from MasterOwnership mo1
+						inner join LinkMasterSupplierOwnership lo1 on lo1.MasterOwnershipID=mo1.MasterOwnershipID
+						inner join LinkMasterOwnershipDemographics lod1 on lod1.MasterOwnershipID=mo1.MasterOwnershipID
+						left join MDEthnicGroup mde on mde.EthnicGroupID=mo1.EthnicGroupID
+						left JOIN MDDemographics MDD ON MDD.DemographicsID=lod1.DemographicsID
+						where lo1.MasterSupplierID=msi.MasterSupplierIdentificationID
+						and mo1.IsOwner=1
+						AND MDD.EventCode IN ('DEM_PEOPLE_DISABLED')
+						and mde.EventCode in ('ETHNIC_WHITE'))>=0.5 then 'White Disabled Owned'
+				else 'NOT White Disabled Owned'
+				end [Disabled]
+			from MasterSupplierIdentification msi 
+		where msi.MasterSupplierIdentificationID=Supplier.MasterSupplierIdentificationID
+
+	)ODISABLEDPERC
+	OUTER APPLY
+	(
+
+	select 
+			case 
+				when (select sum (mo1.OwnershipPercentage) [a] from MasterOwnership mo1
+						inner join LinkMasterSupplierOwnership lo1 on lo1.MasterOwnershipID=mo1.MasterOwnershipID
+						where lo1.MasterSupplierID=msi.MasterSupplierIdentificationID
+						and mo1.IsOwner=1) is null then 'Unspecified'
+				when (select sum (mo1.OwnershipPercentage) [a] from MasterOwnership mo1
+						inner join LinkMasterSupplierOwnership lo1 on lo1.MasterOwnershipID=mo1.MasterOwnershipID
+						left join MDEthnicGroup mde on mde.EthnicGroupID=mo1.EthnicGroupID
+						left JOIN MDGender mdg on mdg.GenderID=mo1.GenderID
+						where lo1.MasterSupplierID=msi.MasterSupplierIdentificationID
+						and mo1.IsOwner=1
+						AND mdg.EventCode IN ('GENDER_FEMALE')
+						and mde.EventCode in ('ETHNIC_WHITE'))>=0.5 then 'White Women Owned'
+				else 'NOT White Women Owned'
+				end [Women]
+			from MasterSupplierIdentification msi 
+		where msi.MasterSupplierIdentificationID=Supplier.MasterSupplierIdentificationID
+	)OWOMANPERC
+	outer apply
+	(
+		select l.Name [Bee Level]
+			
+			,t.Name [Certificate Type]  
+			from LinkMasterSupplierBBBEEDetails lb
+		inner join MasterBBBEEDetails be on be.MasterBBBEEDetailsID=lb.MasterBBBEEDetailsID
+		left join MDBBBEEStatusLevelOfContributor l on l.BBBEEStatusLevelOfContributorID=be.BBBEEStatusLevelOfContributorID
+		left join MDBBBEECertificateType t on t.CertificateTypeID=be.CertificateTypeID
+		where lb.MasterSupplierIdentificationID=supplier.MasterSupplierIdentificationID
+	)OOSBEE
+	Outer apply
+	(
+		select top 1 mn.MasterOwnershipNonNaturalID from LinkMasterSupplierOwnershipNonNatural ln
+		inner join MasterOwnershipNonNatural mn on mn.MasterOwnershipNonNaturalID=ln.MasterOwnershipNonNaturalID
+		where ln.MasterSupplierIdentificationID=Supplier.MasterSupplierIdentificationID
+	)NONNATURAL
+	outer apply 
+	(
+		select distinct li.GovernmentTypeID from LinkIndicator li
+		inner join MDSupplierClassification c on c.SupplierClassificationID=li.SupplierClassificationID
+		inner join MDSupplierSubClassification sc on sc.SupplierSubClassificationID=li.SupplierSubClassificationID
+		inner join MDGovernmentType g on g.GovernmentTypeID=li.GovernmentTypeID
+		where (c.SupplierClassificationID in (6,5))  
+			and li.GovernmentTypeID=Supplier.GovernmentTypeID
+	)OOSTYPE
+--where --Supplier.RowNum=1
+--	OOSTYPE.GovernmentTypeID is null
+----and Supplier.MasterSupplierIdentificationID < 500
+----and
+----(
+----	Ethnicity.Asian > 0
+----	or Ethnicity.White > 0
+----	or Ethnicity.Coloured > 0
+----	or Ethnicity.Indian > 0
+----	or Ethnicity.Black > 0
+----)
+----and
+--Supplier.SupplierNumber not in
+--(
+--'MAAA0103086'
+--,'MAAA0393366'
+--,'MAAA0211810'
+--,'MAAA0136279'
+--,'MAAA0149673'
+--,'MAAA0470107'
+--,'MAAA0431855'
+--,'MAAA0486330'
+--,'MAAA0462880'
+--,'MAAA0468542'
+--,'MAAA0403071'
+--,'MAAA0476711'
+--,'MAAA0171434'
+--,'MAAA0449402'
+--,'MAAA0151797'
+--,'MAAA0459780'
+--,'MAAA0485512'
+--,'MAAA0442797'
+--,'MAAA0136976'
+--,'MAAA0366122'
+--,'MAAA0473668'
+--,'MAAA0476396'
+--,'MAAA0165771'
+--,'MAAA0371525'
+--,'MAAA0224445'
+--,'MAAA0142861'
+--,'MAAA0201692'
+--,'MAAA0486885'
+--,'MAAA0177528'
+--,'MAAA0425444'
+--,'MAAA0211646'
+
+
+--)
+
+--and Supplier.SupplierNumber in
+--('MAAA0000001'
+--,'MAAA0000004'
+--,'MAAA0000030'
+--,'MAAA0000180')
+group by
+
+Supplier.MasterSupplierIdentificationID
+	,Supplier.SupplierNumber
+	,Supplier.LegalName
+	,Supplier.Turnover
+	,BLACK.[PPPFA Black Owned]
+	,DEMOGRAPHICS.[Rural OR Township]
+	,OYOUTHPERC.Youth
+	,OMILPERC.[Military Veteran]
+	,ODISABLEDPERC.[Disabled]
+	,OWOMANPERC.Women
+	,OOSBEE.[Bee Level]
+	,OOSBEE.[Certificate Type]
+	,NONNATURAL.MasterOwnershipNonNaturalID
+	,Supplier.IsListedOnStockExchange
+	,Supplier.SupplierType
+	,Supplier.SupplierSubType
+	,OOSTYPE.GovernmentTypeID
+
+
+
+
+
+
+
+
+GO

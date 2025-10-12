@@ -1,0 +1,29 @@
+USE [CentralSupplierMaster_Prod]
+GO
+/****** Object:  Table [dbo].[LinkRole]    Script Date: 2025-10-12 12:09:40 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[LinkRole](
+	[LinkIndicatorID] [int] NOT NULL,
+	[RoleID] [int] NOT NULL,
+ CONSTRAINT [PK_LinkRole] PRIMARY KEY CLUSTERED 
+(
+	[LinkIndicatorID] ASC,
+	[RoleID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, FILLFACTOR = 90, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Index [CentralSupplierMaster_Prod_LinkRole]    Script Date: 2025-10-12 12:09:41 PM ******/
+CREATE NONCLUSTERED INDEX [CentralSupplierMaster_Prod_LinkRole] ON [dbo].[LinkRole]
+(
+	[RoleID] ASC
+)
+INCLUDE([LinkIndicatorID]) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, FILLFACTOR = 90, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+ALTER TABLE [dbo].[LinkRole]  WITH CHECK ADD  CONSTRAINT [FK_LinkRole_LinkIndicator] FOREIGN KEY([LinkIndicatorID])
+REFERENCES [dbo].[LinkIndicator] ([LinkIndicatorID])
+GO
+ALTER TABLE [dbo].[LinkRole] CHECK CONSTRAINT [FK_LinkRole_LinkIndicator]
+GO
